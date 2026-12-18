@@ -1,0 +1,22 @@
+suppressPackageStartupMessages({library(igraph)})
+tp<-c("D0","D2","D4","D6","D8","D10","D12","D14","iPSC")
+L<-lapply(tp,function(d) as.matrix(read.table(file.path("out",paste0(d,".dense")))))
+X<-t(do.call(cbind,L))   # cells x genes
+meta<-read.table("out/sub_meta.tsv",col.names=c("tp","cell")); meta$tp<-factor(meta$tp,levels=tp)
+cat("X:",dim(X)," meta:",nrow(meta),"\n")
+set.seed(1)
+X<-scale(X, center=TRUE, scale=FALSE)
+sv<-svd(X, nu=30, nv=0); PC<-sv$u %*% diag(sv$d[1:30])
+cat("variance explained by PC1-5:",round(sv$d[1:5]^2/sum(sv$d^2),3),"\n")
+# kNN graph on PCs
+k<-15
+D2<-as.matrix(dist(PC))
+nn<-t(apply(D2,1,function(v) order(v)[2:(k+1)]))
+el<-cbind(rep(seq_len(nrow(nn)),each=k), as.vector(t(nn)))
+g<-simplify(graph_from_edgelist(el,directed=FALSE))
+cat("graph:",vcount(g),"nodes",ecount(g),"edges\n")
+set.seed(2); lay<-layout_with_drl(g, options=drl_defaults$coarsen)
+colnames(lay)<-c("x","y"); emb<-data.frame(meta,lay)
+saveRDS(list(emb=emb,PC=PC,g=g),"emb.rds")
+write.csv(emb,"/mnt/project-files/analysis/results/singlecell_embedding.csv",row.names=FALSE)
+cat("done\n")
