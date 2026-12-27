@@ -1,0 +1,11 @@
+,MEM_vs_MSC,hPL_vs_MSC,iPSC_vs_MEM,iPSC_vs_MSC
+GAG lysosomal enzymes,"(14, np.float64(-1.2), 2.3e-05)","(14, np.float64(-1.14), 6.4e-05)","(14, np.float64(-1.08), 0.00015)","(14, np.float64(-1.36), 1.8e-06)"
+Other lysosomal genes,"(47, np.float64(-1.17), 3.7e-11)","(47, np.float64(-1.22), 4.1e-12)","(47, np.float64(-0.77), 1.3e-05)","(47, np.float64(-1.18), 2e-11)"
+CS/DS synthesis,"(16, np.float64(-0.37), 0.17)","(16, np.float64(-0.36), 0.18)","(16, np.float64(-0.79), 0.0031)","(16, np.float64(-0.81), 0.0027)"
+HS chain polymerase/epimerase,"(5, np.float64(0.38), 0.41)","(5, np.float64(0.63), 0.17)","(5, np.float64(-0.77), 0.093)","(5, np.float64(-0.54), 0.24)"
+Collagen biosynthesis and modifying enzymes,"(66, np.float64(-0.18), 0.26)","(66, np.float64(-0.0), 1.0)","(66, np.float64(-0.97), 7.4e-10)","(66, np.float64(-0.96), 1.5e-09)"
+ER to Golgi Anterograde Transport,"(151, np.float64(0.06), 0.63)","(151, np.float64(0.26), 0.046)","(151, np.float64(-0.79), 7.7e-10)","(151, np.float64(-0.67), 2.4e-07)"
+Asparagine N-linked glycosylation,"(295, np.float64(-0.02), 0.87)","(295, np.float64(0.13), 0.25)","(295, np.float64(-0.54), 3.5e-06)","(295, np.float64(-0.47), 4.7e-05)"
+Synthesis of substrates in N-glycan biosythesis,"(55, np.float64(-0.06), 0.71)","(55, np.float64(0.13), 0.45)","(55, np.float64(-0.15), 0.37)","(55, np.float64(-0.14), 0.39)"
+O-linked glycosylation of mucins,"(56, np.float64(-0.08), 0.65)","(56, np.float64(-0.13), 0.45)","(56, np.float64(-0.02), 0.91)","(56, np.float64(-0.07), 0.66)"
+Glycosphingolipid biosynthesis,"(17, np.float64(0.29), 0.26)","(17, np.float64(0.07), 0.78)","(17, np.float64(0.13), 0.62)","(17, np.float64(0.22), 0.41)"
